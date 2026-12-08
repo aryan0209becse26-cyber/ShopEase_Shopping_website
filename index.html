@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopEase | Online Shopping</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --se-green: #2d5bff;
+  --se-green-dark: #14246b;
+  --se-gold: #f5b63a;
+  --se-cream: #eef3ff;
+  --se-ink: #1b2422;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--se-ink);
+  background: #fff;
+}
+
+.brand-text { color: var(--se-green); font-weight: 800; letter-spacing: -0.5px; }
+.brand-text span { color: var(--se-gold); }
+
+.btn-se {
+  background: var(--se-green);
+  color: #fff;
+  border: 0;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+}
+.btn-se:hover { background: var(--se-green-dark); color: #fff; }
+
+.btn-gold {
+  background: var(--se-gold);
+  color: var(--se-ink);
+  border: 0;
+  font-weight: 700;
+  padding: 0.75rem 1.8rem;
+}
+.btn-gold:hover { background: #e6a626; color: var(--se-ink); }
+
+/* ---------- Login page ---------- */
+.auth { min-height: calc(100vh - 72px); display: flex; background: #fff; }
+
+/* top brand bar */
+.auth-top {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  background: var(--se-green-dark);
+  border-bottom: 3px solid var(--se-gold);
+}
+.auth-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.auth-logo {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: var(--se-gold);
+  color: var(--se-green-dark);
+  font-size: 1.5rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transform: rotate(-6deg);
+}
+.auth-name { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.8px; color: #fff; line-height: 1; }
+.auth-name span { color: var(--se-gold); }
+.auth-top-links { display: flex; gap: 1.5rem; }
+.auth-top-links a { color: #d5e0ff; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+.auth-top-links a:hover { color: var(--se-gold); }
+@media (max-width: 575.98px) { .auth-top { padding: 0 1rem; } .auth-top-links { display: none; } }
+
+/* left: big photo stage */
+.auth-stage {
+  position: relative;
+  flex: 1 1 58%;
+  overflow: hidden;
+  color: #fff;
+  padding: 2.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(120deg, rgba(12, 28, 96, 0.92) 25%, rgba(12, 28, 96, 0.35) 100%),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=80")
+      center / cover no-repeat;
+}
+.auth-stage .ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 182, 58, 0.55);
+  pointer-events: none;
+}
+.auth-stage .ring.r1 { width: 520px; height: 520px; right: -160px; top: -140px; }
+.auth-stage .ring.r2 { width: 300px; height: 300px; right: 40px; bottom: -120px; background: rgba(245, 182, 58, 0.14); border: 0; }
+
+.stage-title { font-size: clamp(2.2rem, 4.2vw, 3.6rem); font-weight: 800; letter-spacing: -2px; line-height: 1.05; }
+.stage-title em { font-style: normal; color: var(--se-gold); }
+
+.stage-stats { display: flex; gap: 2rem; }
+.stage-stats strong { display: block; font-size: 1.6rem; font-weight: 800; color: var(--se-gold); }
+.stage-stats span { font-size: 0.85rem; color: #d5e0ff; }
+
+/* floating product cards */
+.float-card {
+  position: absolute;
+  width: 190px;
+  background: #fff;
+  color: var(--se-ink);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  animation: floaty 6s ease-in-out infinite;
+}
+.float-card img { width: 100%; height: 130px; object-fit: cover; border-radius: 10px; background: #e9e6df; display: block; }
+.float-card .meta { padding: 8px 4px 2px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; font-weight: 700; }
+.float-card .meta small { display: block; font-weight: 500; color: #7b8683; font-size: 0.75rem; }
+.float-card .tag { background: var(--se-gold); font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 20px; }
+.fc1 { right: 18%; top: 14%; transform: rotate(5deg); }
+.fc2 { right: 4%; top: 42%; transform: rotate(-4deg); animation-delay: -2s; }
+.fc3 { right: 24%; bottom: 8%; transform: rotate(3deg); animation-delay: -4s; }
+@keyframes floaty {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+@media (prefers-reduced-motion: reduce) { .float-card { animation: none; } }
+
+/* right: form panel */
+.auth-panel {
+  flex: 1 1 42%;
+  max-width: 560px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 3rem;
+  background: #fff;
+}
+.auth-panel::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--se-green), var(--se-gold));
+}
+.auth-form { width: 100%; max-width: 400px; }
+
+.auth-tabs { display: inline-flex; background: #e9eeff; border-radius: 12px; padding: 4px; }
+.auth-tabs a { padding: 0.45rem 1.3rem; border-radius: 9px; font-weight: 600; font-size: 0.9rem; text-decoration: none; color: #5b6663; }
+.auth-tabs a.active { background: #fff; color: var(--se-green); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); }
+
+.form-floating > .form-control { border-radius: 12px; border: 1.5px solid #e1e5e3; background: #fafbfa; height: 3.6rem; }
+.form-floating > label { color: #7b8683; }
+.form-control:focus { border-color: var(--se-green); background: #fff; box-shadow: 0 0 0 0.25rem rgba(45, 91, 255, 0.14); }
+
+.btn-login {
+  background: var(--se-green);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 0.9rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: 0 10px 22px rgba(45, 91, 255, 0.3);
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-login:hover { background: var(--se-green-dark); color: #fff; transform: translateY(-2px); }
+.btn-social { border: 1.5px solid #e1e5e3; border-radius: 12px; padding: 0.7rem; font-weight: 600; background: #fff; color: var(--se-ink); }
+.btn-social:hover { border-color: var(--se-green); background: #f1f5ff; }
+.divider { display: flex; align-items: center; gap: 12px; color: #8a9390; font-size: 0.85rem; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #dfe3e1; }
+.trust { display: flex; justify-content: center; gap: 1.2rem; font-size: 0.78rem; color: #7b8683; }
+
+@media (max-width: 991.98px) {
+  .auth-stage { display: none; }
+  .auth-panel { max-width: none; }
+}
+
+/* ---------- Home page ---------- */
+.top-strip { background: var(--se-green); color: #fff; font-size: 0.85rem; }
+.navbar .nav-link { font-weight: 600; color: var(--se-ink); }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: var(--se-green); }
+
+.hero {
+  min-height: 520px;
+  background:
+    linear-gradient(90deg, rgba(16, 38, 120, 0.88) 30%, rgba(16, 38, 120, 0.2)),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=80")
+      center / cover no-repeat;
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+.hero h1 { font-weight: 800; letter-spacing: -1px; }
+
+.section-title { font-weight: 800; letter-spacing: -0.5px; }
+
+.cat-card {
+  position: relative;
+  display: block;
+  height: 220px;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+}
+.cat-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.cat-card:hover img { transform: scale(1.06); }
+.cat-card .cat-label {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2rem 1rem 0.9rem;
+  font-weight: 700;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+.product-card { border: 1px solid #e8ebe9; border-radius: 14px; overflow: hidden; height: 100%; }
+.product-card:hover { border-color: var(--se-green); }
+.product-img { height: 230px; width: 100%; object-fit: cover; background: #ece9e1; }
+.badge-sale { position: absolute; top: 12px; left: 12px; background: var(--se-gold); color: var(--se-ink); font-weight: 700; }
+.price { font-weight: 800; color: var(--se-green); font-size: 1.15rem; }
+.price-old { color: #8a9390; text-decoration: line-through; font-size: 0.9rem; }
+
+.features { background: var(--se-cream); }
+.feature i { font-size: 2rem; color: var(--se-green); }
+
+.promo {
+  background:
+    linear-gradient(rgba(45, 91, 255, 0.9), rgba(45, 91, 255, 0.9)),
+    url("https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1600&q=80")
+      center / cover;
+  color: #fff;
+  border-radius: 18px;
+}
+
+footer { background: var(--se-green-dark); color: #cdd8ff; }
+footer a { color: #cdd8ff; text-decoration: none; }
+footer a:hover { color: var(--se-gold); }
+
+.logo-bag { width: 1.15em; height: 1.15em; vertical-align: -0.22em; }
+.auth-logo { background: #fff !important; width: 48px !important; height: 48px !important; transform: none !important; padding: 8px; }
+.auth-logo .logo-bag { width: 100%; height: 100%; vertical-align: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Top strip -->
+  <div class="top-strip text-center py-2">Free delivery on orders above ₹499 &nbsp;|&nbsp; Use code <strong>WELCOME10</strong> for 10% off</div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fs-4 brand-text" href="index.html"><svg class="logo-bag" viewBox="0 0 512 512" aria-hidden="true"><path d="M120 152H392Q412 152 414 172L444 462Q446 482 426 482H88Q66 482 68 462L98 172Q100 152 120 152Z" fill="#D0E4FF" stroke="#2D5BFF" stroke-width="36" stroke-linejoin="round"/><path d="M172 196V104A84 84 0 0 1 340 104V196" fill="none" stroke="#2D5BFF" stroke-width="36" stroke-linecap="round"/></svg> Shop<span>Ease</span></a>
+      <div class="navbar-collapse" id="nav">
+        <ul class="navbar-nav mx-lg-4 mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <form class="d-flex flex-grow-1 me-lg-3 mb-2 mb-lg-0" role="search" action="search.html" method="get">
+          <div class="input-group">
+            <input class="form-control" type="search" name="q" list="product-list" placeholder="Search for products" aria-label="Search" required><datalist id="product-list"><option value="Wireless headphones"><option value="Classic wrist watch"><option value="Running shoes"><option value="Travel backpack"><option value="Smartphone"><option value="Sunglasses"><option value="Laptop"><option value="Camera"><option value="Electronics"><option value="Fashion"><option value="Home and living"><option value="Books"></datalist>
+            <button class="btn btn-se" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+          </div>
+        </form>
+        <div class="d-flex align-items-center gap-3">
+          <a href="login.html" class="btn btn-outline-dark btn-sm"><i class="bi bi-person"></i> Log in</a>
+          <a href="wishlist.html" class="position-relative text-dark fs-5" aria-label="Wishlist">
+            <i class="bi bi-heart"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">4</span>
+          </a>
+          <a href="cart.html" class="position-relative text-dark fs-5" aria-label="Cart">
+            <i class="bi bi-cart3"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">2</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="col-lg-6">
+        <span class="badge bg-warning text-dark mb-3 px-3 py-2">Winter sale is live</span>
+        <h1 class="display-4 mb-3">Up to 50% off on your favourite things</h1>
+        <p class="lead mb-4">Fashion, electronics and home essentials at prices that make sense.</p>
+        <a href="#products" class="btn btn-gold btn-lg">Shop now</a>
+        <a href="#categories" class="btn btn-outline-light btn-lg ms-2">Browse categories</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Categories -->
+  <section class="py-5" id="categories">
+    <div class="container">
+      <h2 class="section-title mb-4">Shop by category</h2>
+      <div class="row g-3">
+        <div class="col-6 col-lg-3">
+          <a href="#" class="cat-card">
+            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=600&q=80" alt="Electronics">
+            <div class="cat-label">Electronics</div>
+          </a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <a href="#" class="cat-card">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=600&q=80" alt="Fashion">
+            <div class="cat-label">Fashion</div>
+          </a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <a href="#" class="cat-card">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" alt="Home and living">
+            <div class="cat-label">Home and living</div>
+          </a>
+        </div>
+        <div class="col-6 col-lg-3">
+          <a href="#" class="cat-card">
+            <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=600&q=80" alt="Books">
+            <div class="cat-label">Books</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="pb-5" id="products">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <h2 class="section-title mb-0">Featured products</h2>
+        <a href="products.html" class="text-decoration-none fw-semibold" style="color: var(--se-green);">View all</a>
+      </div>
+      <div class="row g-4">
+
+        <div class="col-6 col-lg-3">
+          <div class="card product-card">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" class="product-img" alt="Wireless headphones">
+              <span class="badge badge-sale">-25%</span>
+            </div>
+            <div class="card-body">
+              <h3 class="h6 fw-bold mb-1">Wireless headphones</h3>
+              <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+              <div class="mb-3"><span class="price">₹1,499</span> <span class="price-old ms-1">₹1,999</span></div>
+              <a href="cart.html" class="btn btn-se w-100 btn-sm py-2"><i class="bi bi-cart-plus"></i> Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="card product-card">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" class="product-img" alt="Classic watch">
+              <span class="badge badge-sale">-30%</span>
+            </div>
+            <div class="card-body">
+              <h3 class="h6 fw-bold mb-1">Classic wrist watch</h3>
+              <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div>
+              <div class="mb-3"><span class="price">₹2,999</span> <span class="price-old ms-1">₹4,299</span></div>
+              <a href="cart.html" class="btn btn-se w-100 btn-sm py-2"><i class="bi bi-cart-plus"></i> Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="card product-card">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" class="product-img" alt="Running shoes">
+              <span class="badge badge-sale">New</span>
+            </div>
+            <div class="card-body">
+              <h3 class="h6 fw-bold mb-1">Running shoes</h3>
+              <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <div class="mb-3"><span class="price">₹1,899</span></div>
+              <a href="cart.html" class="btn btn-se w-100 btn-sm py-2"><i class="bi bi-cart-plus"></i> Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="card product-card">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" class="product-img" alt="Travel backpack">
+              <span class="badge badge-sale">-15%</span>
+            </div>
+            <div class="card-body">
+              <h3 class="h6 fw-bold mb-1">Travel backpack</h3>
+              <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i></div>
+              <div class="mb-3"><span class="price">₹899</span> <span class="price-old ms-1">₹1,059</span></div>
+              <a href="cart.html" class="btn btn-se w-100 btn-sm py-2"><i class="bi bi-cart-plus"></i> Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Promo banner -->
+  <section class="pb-5">
+    <div class="container">
+      <div class="promo p-4 p-md-5 d-md-flex align-items-center justify-content-between">
+        <div class="mb-3 mb-md-0">
+          <h2 class="fw-bold mb-1">Get 10% off your first order</h2>
+          <p class="mb-0">Create an account today and use code <strong>WELCOME10</strong> at checkout.</p>
+        </div>
+        <a href="signup.html" class="btn btn-gold btn-lg">Sign up now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why ShopEase -->
+  <section class="features py-5">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-6 col-lg-3 feature"><i class="bi bi-truck"></i><h3 class="h6 fw-bold mt-2">Fast delivery</h3><p class="small text-secondary mb-0">At your door in 2 to 5 days.</p></div>
+        <div class="col-6 col-lg-3 feature"><i class="bi bi-shield-check"></i><h3 class="h6 fw-bold mt-2">Secure payment</h3><p class="small text-secondary mb-0">UPI, cards and cash on delivery.</p></div>
+        <div class="col-6 col-lg-3 feature"><i class="bi bi-arrow-repeat"></i><h3 class="h6 fw-bold mt-2">Easy returns</h3><p class="small text-secondary mb-0">7-day no-questions return.</p></div>
+        <div class="col-6 col-lg-3 feature"><i class="bi bi-headset"></i><h3 class="h6 fw-bold mt-2">24/7 support</h3><p class="small text-secondary mb-0">We are always here to help.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pt-5 pb-3" id="contact">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h3 class="h5 text-white fw-bold"><svg class="logo-bag" viewBox="0 0 512 512" aria-hidden="true"><path d="M120 152H392Q412 152 414 172L444 462Q446 482 426 482H88Q66 482 68 462L98 172Q100 152 120 152Z" fill="#D0E4FF" stroke="#2D5BFF" stroke-width="36" stroke-linejoin="round"/><path d="M172 196V104A84 84 0 0 1 340 104V196" fill="none" stroke="#2D5BFF" stroke-width="36" stroke-linecap="round"/></svg> ShopEase</h3>
+          <p class="small">Your one-stop online store for everything you need, made simple.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4 class="h6 text-white">Shop</h4>
+          <ul class="list-unstyled small">
+            <li><a href="#">Electronics</a></li><li><a href="#">Fashion</a></li><li><a href="#">Home</a></li><li><a href="#">Books</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4 class="h6 text-white">Help</h4>
+          <ul class="list-unstyled small">
+            <li><a href="#">Track order</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQs</a></li><li><a href="contact.html">Contact us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h4 class="h6 text-white">Get offers in your inbox</h4>
+          <form class="input-group">
+            <input type="email" class="form-control" placeholder="name@example.com" aria-label="Email">
+            <button class="btn btn-gold" type="button">Subscribe</button>
+          </form>
+          <div class="fs-5 mt-3 d-flex gap-3">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary mt-4">
+      <p class="text-center small mb-0">© 2026 ShopEase. Made for an IWT project using HTML and CSS (Bootstrap 5.3).</p>
+    </div>
+  </footer>
+</body>
+</html>
