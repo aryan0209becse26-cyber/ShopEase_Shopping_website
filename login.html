@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | ShopEase</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --se-green: #2d5bff;
+  --se-green-dark: #14246b;
+  --se-gold: #f5b63a;
+  --se-cream: #eef3ff;
+  --se-ink: #1b2422;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--se-ink);
+  background: #fff;
+}
+
+.brand-text { color: var(--se-green); font-weight: 800; letter-spacing: -0.5px; }
+.brand-text span { color: var(--se-gold); }
+
+.btn-se {
+  background: var(--se-green);
+  color: #fff;
+  border: 0;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+}
+.btn-se:hover { background: var(--se-green-dark); color: #fff; }
+
+.btn-gold {
+  background: var(--se-gold);
+  color: var(--se-ink);
+  border: 0;
+  font-weight: 700;
+  padding: 0.75rem 1.8rem;
+}
+.btn-gold:hover { background: #e6a626; color: var(--se-ink); }
+
+/* ---------- Login page ---------- */
+.auth { min-height: calc(100vh - 72px); display: flex; background: #fff; }
+
+/* top brand bar */
+.auth-top {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  background: var(--se-green-dark);
+  border-bottom: 3px solid var(--se-gold);
+}
+.auth-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.auth-logo {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: var(--se-gold);
+  color: var(--se-green-dark);
+  font-size: 1.5rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transform: rotate(-6deg);
+}
+.auth-name { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.8px; color: #fff; line-height: 1; }
+.auth-name span { color: var(--se-gold); }
+.auth-top-links { display: flex; gap: 1.5rem; }
+.auth-top-links a { color: #d5e0ff; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+.auth-top-links a:hover { color: var(--se-gold); }
+@media (max-width: 575.98px) { .auth-top { padding: 0 1rem; } .auth-top-links { display: none; } }
+
+/* left: big photo stage */
+.auth-stage {
+  position: relative;
+  flex: 1 1 58%;
+  overflow: hidden;
+  color: #fff;
+  padding: 2.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(120deg, rgba(12, 28, 96, 0.92) 25%, rgba(12, 28, 96, 0.35) 100%),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=80")
+      center / cover no-repeat;
+}
+.auth-stage .ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 182, 58, 0.55);
+  pointer-events: none;
+}
+.auth-stage .ring.r1 { width: 520px; height: 520px; right: -160px; top: -140px; }
+.auth-stage .ring.r2 { width: 300px; height: 300px; right: 40px; bottom: -120px; background: rgba(245, 182, 58, 0.14); border: 0; }
+
+.stage-title { font-size: clamp(2.2rem, 4.2vw, 3.6rem); font-weight: 800; letter-spacing: -2px; line-height: 1.05; }
+.stage-title em { font-style: normal; color: var(--se-gold); }
+
+.stage-stats { display: flex; gap: 2rem; }
+.stage-stats strong { display: block; font-size: 1.6rem; font-weight: 800; color: var(--se-gold); }
+.stage-stats span { font-size: 0.85rem; color: #d5e0ff; }
+
+/* floating product cards */
+.float-card {
+  position: absolute;
+  width: 190px;
+  background: #fff;
+  color: var(--se-ink);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  animation: floaty 6s ease-in-out infinite;
+}
+.float-card img { width: 100%; height: 130px; object-fit: cover; border-radius: 10px; background: #e9e6df; display: block; }
+.float-card .meta { padding: 8px 4px 2px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; font-weight: 700; }
+.float-card .meta small { display: block; font-weight: 500; color: #7b8683; font-size: 0.75rem; }
+.float-card .tag { background: var(--se-gold); font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 20px; }
+.fc1 { right: 18%; top: 14%; transform: rotate(5deg); }
+.fc2 { right: 4%; top: 42%; transform: rotate(-4deg); animation-delay: -2s; }
+.fc3 { right: 24%; bottom: 8%; transform: rotate(3deg); animation-delay: -4s; }
+@keyframes floaty {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+@media (prefers-reduced-motion: reduce) { .float-card { animation: none; } }
+
+/* right: form panel */
+.auth-panel {
+  flex: 1 1 42%;
+  max-width: 560px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 3rem;
+  background: #fff;
+}
+.auth-panel::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--se-green), var(--se-gold));
+}
+.auth-form { width: 100%; max-width: 400px; }
+
+.auth-tabs { display: inline-flex; background: #e9eeff; border-radius: 12px; padding: 4px; }
+.auth-tabs a { padding: 0.45rem 1.3rem; border-radius: 9px; font-weight: 600; font-size: 0.9rem; text-decoration: none; color: #5b6663; }
+.auth-tabs a.active { background: #fff; color: var(--se-green); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); }
+
+.form-floating > .form-control { border-radius: 12px; border: 1.5px solid #e1e5e3; background: #fafbfa; height: 3.6rem; }
+.form-floating > label { color: #7b8683; }
+.form-control:focus { border-color: var(--se-green); background: #fff; box-shadow: 0 0 0 0.25rem rgba(45, 91, 255, 0.14); }
+
+.btn-login {
+  background: var(--se-green);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 0.9rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: 0 10px 22px rgba(45, 91, 255, 0.3);
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-login:hover { background: var(--se-green-dark); color: #fff; transform: translateY(-2px); }
+.btn-social { border: 1.5px solid #e1e5e3; border-radius: 12px; padding: 0.7rem; font-weight: 600; background: #fff; color: var(--se-ink); }
+.btn-social:hover { border-color: var(--se-green); background: #f1f5ff; }
+.divider { display: flex; align-items: center; gap: 12px; color: #8a9390; font-size: 0.85rem; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #dfe3e1; }
+.trust { display: flex; justify-content: center; gap: 1.2rem; font-size: 0.78rem; color: #7b8683; }
+
+@media (max-width: 991.98px) {
+  .auth-stage { display: none; }
+  .auth-panel { max-width: none; }
+}
+
+/* ---------- Home page ---------- */
+.top-strip { background: var(--se-green); color: #fff; font-size: 0.85rem; }
+.navbar .nav-link { font-weight: 600; color: var(--se-ink); }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: var(--se-green); }
+
+.hero {
+  min-height: 520px;
+  background:
+    linear-gradient(90deg, rgba(16, 38, 120, 0.88) 30%, rgba(16, 38, 120, 0.2)),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=80")
+      center / cover no-repeat;
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+.hero h1 { font-weight: 800; letter-spacing: -1px; }
+
+.section-title { font-weight: 800; letter-spacing: -0.5px; }
+
+.cat-card {
+  position: relative;
+  display: block;
+  height: 220px;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+}
+.cat-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.cat-card:hover img { transform: scale(1.06); }
+.cat-card .cat-label {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2rem 1rem 0.9rem;
+  font-weight: 700;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+.product-card { border: 1px solid #e8ebe9; border-radius: 14px; overflow: hidden; height: 100%; }
+.product-card:hover { border-color: var(--se-green); }
+.product-img { height: 230px; width: 100%; object-fit: cover; background: #ece9e1; }
+.badge-sale { position: absolute; top: 12px; left: 12px; background: var(--se-gold); color: var(--se-ink); font-weight: 700; }
+.price { font-weight: 800; color: var(--se-green); font-size: 1.15rem; }
+.price-old { color: #8a9390; text-decoration: line-through; font-size: 0.9rem; }
+
+.features { background: var(--se-cream); }
+.feature i { font-size: 2rem; color: var(--se-green); }
+
+.promo {
+  background:
+    linear-gradient(rgba(45, 91, 255, 0.9), rgba(45, 91, 255, 0.9)),
+    url("https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1600&q=80")
+      center / cover;
+  color: #fff;
+  border-radius: 18px;
+}
+
+footer { background: var(--se-green-dark); color: #cdd8ff; }
+footer a { color: #cdd8ff; text-decoration: none; }
+footer a:hover { color: var(--se-gold); }
+
+.logo-bag { width: 1.15em; height: 1.15em; vertical-align: -0.22em; }
+.auth-logo { background: #fff !important; width: 48px !important; height: 48px !important; transform: none !important; padding: 8px; }
+.auth-logo .logo-bag { width: 100%; height: 100%; vertical-align: 0; }
+  </style>
+</head>
+<body>
+  <header class="auth-top">
+    <a href="index.html" class="auth-brand">
+      <span class="auth-logo"><svg class="logo-bag" viewBox="0 0 512 512" aria-hidden="true"><path d="M120 152H392Q412 152 414 172L444 462Q446 482 426 482H88Q66 482 68 462L98 172Q100 152 120 152Z" fill="#D0E4FF" stroke="#2D5BFF" stroke-width="36" stroke-linejoin="round"/><path d="M172 196V104A84 84 0 0 1 340 104V196" fill="none" stroke="#2D5BFF" stroke-width="36" stroke-linecap="round"/></svg></span>
+      <span class="auth-name">Shop<span>Ease</span></span>
+    </a>
+    <nav class="auth-top-links">
+      <a href="index.html"><i class="bi bi-house-door"></i> Home</a>
+      <a href="#"><i class="bi bi-headset"></i> Help</a>
+    </nav>
+  </header>
+  <main class="auth">
+
+    <!-- Left: photo stage -->
+    <section class="auth-stage">
+      <span class="ring r1"></span>
+      <span class="ring r2"></span>
+
+      <div class="my-auto" style="max-width: 520px; position: relative; z-index: 2;">
+        <span class="badge bg-warning text-dark px-3 py-2 mb-3">Winter sale: up to 50% off</span>
+        <h1 class="stage-title mb-3">Everything you love, <em>delivered</em> to your door.</h1>
+        <p class="fs-5 mb-5" style="color:#dbe5ff;">Log in to see your cart, track orders and unlock member-only deals.</p>
+        <div class="stage-stats">
+          <div><strong>10,000+</strong><span>Products</span></div>
+          <div><strong>50,000+</strong><span>Happy shoppers</span></div>
+          <div><strong>4.8/5</strong><span>Average rating</span></div>
+        </div>
+      </div>
+
+      <div class="float-card fc1">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Headphones">
+        <div class="meta"><div>Headphones<small>₹1,499</small></div><span class="tag">-25%</span></div>
+      </div>
+      <div class="float-card fc2">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt="Watch">
+        <div class="meta"><div>Classic watch<small>₹2,999</small></div><span class="tag">-30%</span></div>
+      </div>
+      <div class="float-card fc3">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Shoes">
+        <div class="meta"><div>Sneakers<small>₹1,899</small></div><span class="tag">New</span></div>
+      </div>
+    </section>
+
+    <!-- Right: form panel -->
+    <section class="auth-panel">
+      <div class="auth-form">
+
+        <div class="auth-tabs mb-4">
+          <a href="login.html" class="active">Log in</a>
+          <a href="signup.html">Sign up</a>
+        </div>
+
+        <h2 class="fw-bold mb-1" style="letter-spacing:-0.5px; font-size:2rem;">Welcome back</h2>
+        <p class="text-secondary mb-4">Good to see you again. Log in to continue.</p>
+
+        <form action="index.html" method="get">
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+            <label for="email"><i class="bi bi-envelope me-1"></i> Email address</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="password" class="form-control" id="password" placeholder="Password" minlength="6" required>
+            <label for="password"><i class="bi bi-lock me-1"></i> Password (min 6 characters)</label>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="remember">
+              <label class="form-check-label" for="remember">Remember me</label>
+            </div>
+            <a href="#" class="text-decoration-none small fw-semibold" style="color: var(--se-green);">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-login w-100">Log in <i class="bi bi-arrow-right ms-1"></i></button>
+        </form>
+
+        <div class="divider my-4">or continue with</div>
+        <div class="row g-2">
+          <div class="col-6"><button type="button" class="btn btn-social w-100"><i class="bi bi-google text-danger me-1"></i> Google</button></div>
+          <div class="col-6"><button type="button" class="btn btn-social w-100"><i class="bi bi-facebook text-primary me-1"></i> Facebook</button></div>
+        </div>
+
+        <p class="text-center text-secondary mt-4 mb-3">
+          New to ShopEase? <a href="signup.html" class="fw-semibold text-decoration-none" style="color: var(--se-green);">Create an account</a>
+        </p>
+        <div class="trust">
+          <span><i class="bi bi-shield-lock"></i> Secure login</span>
+          <span><i class="bi bi-truck"></i> Free delivery</span>
+          <span><i class="bi bi-arrow-repeat"></i> Easy returns</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
